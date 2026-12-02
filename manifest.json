@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Serifu — Netflix Japanese Subtitles",
+  "short_name": "Serifu",
+  "version": "0.2.0",
+  "description": "Forces Japanese audio + subtitles on Netflix and renders the subtitles as selectable text so Yomitan can scan them.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "serifu@wantingcat.github.io",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.netflix.com/*"
+      ],
+      "css": [
+        "src/netflix.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.netflix.com/*"
+      ],
+      "js": [
+        "src/netflix.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}

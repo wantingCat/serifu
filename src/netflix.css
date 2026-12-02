@@ -1,0 +1,78 @@
+/* Serifu (セリフ) — Netflix-style selectable subtitles.
+   Tweak the variables below to taste. */
+
+#serifu-overlay {
+  --serifu-h: 720px;              /* set from JS to the visible video height */
+  --serifu-font-scale: 0.052;     /* font size as a fraction of video height */
+  --serifu-bottom: 15%;           /* distance of bottom subtitles from video bottom */
+
+  position: fixed;
+  z-index: 2147483000;
+  pointer-events: none;
+  font-size: calc(var(--serifu-h) * var(--serifu-font-scale));
+}
+
+.serifu-zone {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.2em;
+}
+.serifu-zone[data-place="bottom"] {
+  left: 5%;
+  right: 5%;
+  bottom: var(--serifu-bottom);
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.serifu-zone[data-place="top"] {
+  left: 5%;
+  right: 5%;
+  top: 6%;
+  flex-direction: column;
+}
+.serifu-zone[data-place="right"],
+.serifu-zone[data-place="left"] {
+  top: 8%;
+  bottom: 8%;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+}
+.serifu-zone[data-place="right"] { right: 4%; }
+.serifu-zone[data-place="left"] { left: 4%; }
+.serifu-zone[data-place="right"] .serifu-cue,
+.serifu-zone[data-place="left"] .serifu-cue {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Netflix look: plain white text, no box, soft black shadow + thin edge */
+.serifu-cue {
+  pointer-events: auto;
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+  color: #fff;
+  font-family: "Netflix Sans", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+    "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", "Meiryo", sans-serif;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  text-shadow:
+    #000 0 0 7px,
+    #000 0 0 2px,
+    #000 1px 1px 1px;
+}
+.serifu-cue rt {
+  font-size: 0.5em;
+}
+.serifu-cue::selection,
+.serifu-cue *::selection {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Hide Netflix's own (image) subtitles while ours are loaded */
+html.serifu-active .player-timedtext,
+html.serifu-active .image-based-timed-text {
+  visibility: hidden !important;
+}
